@@ -1,0 +1,48 @@
+@config "../tailwind.config.js";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg0: #0b0f14;
+    --bg1: #0f1620;
+    --card: #121b27;
+    --line: #1f2b3c;
+    --text: #e8eef7;
+    --muted: #9bb0c9;
+    --accent: #7df0c3;
+    --accent2: #61a8ff;
+    --danger: #ff5a73;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-bg0 text-text antialiased;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+      "Segoe UI Emoji";
+  }
+
+  a {
+    @apply text-text;
+  }
+}
+
+@layer components {
+  .bg-atmosphere {
+    background:
+      radial-gradient(900px 500px at 15% 0%, rgba(97, 168, 255, 0.20), transparent 60%),
+      radial-gradient(700px 420px at 80% 15%, rgba(125, 240, 195, 0.18), transparent 55%),
+      linear-gradient(180deg, var(--bg0), var(--bg1));
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 120% 0%; }
+}

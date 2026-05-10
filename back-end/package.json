@@ -1,0 +1,14 @@
+{
+  "name": "candidate-tracker-backend",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "dependencies": {
+    "zod": "^4.1.11"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/api",
+    "test": "npm test --workspaces --if-present",
+    "db:migrate": "npm run db:migrate --workspace=apps/api",
+    "db:seed": "npm run db:seed --workspace=apps/api"
+  }
+}

@@ -1,0 +1,61 @@
+// Prisma schema for the Candidate Tracker API.
+//
+// Notes:
+// - Candidate uses soft-delete via `deleted_at` and should be excluded from queries.
+// - Application belongs to a Candidate; list/search endpoints JOIN via Prisma relation.
+// - Indexes are added for common filters and search.
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Candidate {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  phone        String?
+  location     String?
+  linkedin_url String?
+  notes        String?
+  created_at   DateTime      @default(now())
+  updated_at   DateTime      @updatedAt
+  deleted_at   DateTime?
+  applications Application[]
+
+  @@index([email])
+  @@index([deleted_at])
+  @@index([name])
+}
+
+model Application {
+  id                 String            @id @default(uuid())
+  candidate_id       String
+  job_title          String
+  company            String
+  status             ApplicationStatus @default(applied)
+  applied_at         DateTime
+  salary_expectation Int?
+  source             String?
+  notes              String?
+  created_at         DateTime          @default(now())
+  updated_at         DateTime          @updatedAt
+
+  candidate Candidate @relation(fields: [candidate_id], references: [id])
+
+  @@index([candidate_id])
+  @@index([status])
+  @@index([applied_at])
+}
+
+enum ApplicationStatus {
+  applied
+  screening
+  interview
+  offer
+  hired
+  rejected
+}
